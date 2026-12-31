@@ -12,11 +12,13 @@ Using the full cask name (`openmarch/tap/openmarch`) taps this repository and tr
 
 ## Update
 
-OpenMarch checks for updates automatically in the app. To force Homebrew to install the latest version from this tap instead:
+OpenMarch checks for updates automatically in the app. You can also upgrade through Homebrew when a newer version is available here:
 
 ```sh
-brew upgrade --cask --greedy openmarch/tap/openmarch
+brew upgrade --cask openmarch/tap/openmarch
 ```
+
+Homebrew skips upgrading when your installed copy is already on the same or a newer version. Set `HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1` if you want `brew upgrade` to leave updates entirely to OpenMarch.
 
 ## Uninstall
 

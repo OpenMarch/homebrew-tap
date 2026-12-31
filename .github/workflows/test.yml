@@ -30,15 +30,18 @@ jobs:
         with:
           stable: true
 
+      # Run style once on Apple Silicon: linting .github/workflows installs
+      # shellcheck, which no longer has Intel macOS bottles in Homebrew 7.
       - name: Check style
-        run: brew style --display-cop-names openmarch/tap
+        if: matrix.os == 'macos-26'
+        run: brew style openmarch/tap
 
       - name: Audit cask
         if: hashFiles('Casks/openmarch.rb') != ''
         run: brew audit --cask --strict --online openmarch/tap/openmarch
 
       - name: Check livecheck
-        if: hashFiles('Casks/openmarch.rb') != ''
+        if: matrix.os == 'macos-26' && hashFiles('Casks/openmarch.rb') != ''
         run: brew livecheck --cask openmarch/tap/openmarch
 
       - name: Install and uninstall cask
