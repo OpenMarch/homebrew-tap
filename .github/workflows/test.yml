@@ -1,0 +1,48 @@
+name: Test tap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-26
+          - macos-15-intel
+
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+        with:
+          stable: true
+
+      - name: Check style
+        run: brew style --display-cop-names openmarch/tap
+
+      - name: Audit cask
+        if: hashFiles('Casks/openmarch.rb') != ''
+        run: brew audit --cask --strict --online openmarch/tap/openmarch
+
+      - name: Check livecheck
+        if: hashFiles('Casks/openmarch.rb') != ''
+        run: brew livecheck --cask openmarch/tap/openmarch
+
+      - name: Install and uninstall cask
+        if: hashFiles('Casks/openmarch.rb') != ''
+        run: |
+          brew install --cask --verbose openmarch/tap/openmarch
+          brew uninstall --cask --verbose openmarch/tap/openmarch
