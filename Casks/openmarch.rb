@@ -1,9 +1,9 @@
 cask "openmarch" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.2.2"
-  sha256 arm:   "12e66c33e4aa0c05f3de632df4d4d98343b9b4890b05d31971180b579e41a128",
-         intel: "671a7193a7a0aa851700a5f3697fffbdddc88999141c3f102c7d7e7b7c3dca49"
+  version "0.2.3"
+  sha256 arm:   "45c94357ef01962bb8b28945f7ac68825728b9627a5477199123d01c0e404d9a",
+         intel: "34a2bff176d3c8a4ef338902e9c295e57483c6e35cee0c63a63cb486b59a0957"
 
   url "https://github.com/OpenMarch/OpenMarch/releases/download/v#{version}/OpenMarch-macos-#{arch}.dmg"
   name "OpenMarch"
